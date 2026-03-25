@@ -4,3 +4,17 @@
 }
 </ul>
 
+<label for="pokemon-select">Choix du pokémon :</label>
+<select id="pokemon-select" [(ngModel)]="selectedPokemon">
+  @for (pokemon of pokemonsList(); track pokemon.id) {
+    <option [ngValue]="pokemon">{{ pokemon.name }}</option>
+  }
+</select>
+
+@if (selectedPokemon() !== null) {
+  <h2>Le pokémon choisi est : {{ selectedPokemon()?.name }}</h2>
+} @else {
+  <h2>Aucun pokémon sélectionné</h2>
+}
+
+
