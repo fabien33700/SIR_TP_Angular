@@ -1,3 +1,3 @@
-<input type="number" min="1" [(ngModel)]="pokemonId">
+<input type="number" [formField]="form.pokemonId">
 <hr>
-Id saisi : {{ pokemonId() }}
+Id saisi : {{ formModel().pokemonId }}
