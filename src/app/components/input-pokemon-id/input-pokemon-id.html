@@ -1,3 +1,5 @@
 <input type="number" min="1" [(ngModel)]="pokemonId">
-<hr>
+
 Id saisi : {{ pokemonId() }}
+
+<input readonly [value]="pokemonId()">
