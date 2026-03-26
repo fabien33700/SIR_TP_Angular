@@ -1,0 +1,13 @@
+<select [(ngModel)]="selectedPokemon">
+  @for (pokemon of pokemonsList(); track pokemon.id) {
+    <option [ngValue]="pokemon">#{{ pokemon.id }} - {{ pokemon.name }}</option>
+  }
+</select>
+
+@if (selectedPokemon() !== null) {
+  <h2>Pokémon sélectionné : {{ selectedPokemon()?.name }}</h2>
+} @else {
+  <h2>Aucun pokémon sélectionné :(</h2>
+}
+
+
