@@ -2,7 +2,7 @@
 <input type="text" id="search" [(ngModel)]="searchTerm">
 
 <ul>
-  @for (pokemon of pokemonsList(); track pokemon.id) {
+  @for (pokemon of pokemons() | filterPokemon:searchTerm(); track pokemon.id) {
     <li>#{{ pokemon.id }} - {{ pokemon.name }}</li>
   }
 </ul>
