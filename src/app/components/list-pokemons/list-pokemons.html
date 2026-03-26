@@ -1,9 +1,15 @@
 <label for="search">Rechercher un pokémon : </label>
 <input type="text" id="search" [(ngModel)]="searchTerm">
 
-<ul>
+<br>
+<label for="choice">Sélectionner un pokémon : </label>
+<select id="choice" [(ngModel)]="selectedPokemon">
   @for (pokemon of pokemons() | filterPokemon:searchTerm(); track pokemon.id) {
-    <li>#{{ pokemon.id }} - {{ pokemon.name }}</li>
+    <option [ngValue]="pokemon">#{{ pokemon.id }} - {{ pokemon.name }}</option>
+  } @empty {
+    <option disabled>Aucun pokémon trouvé :(</option>
   }
-</ul>
+</select>
+
+<button [disabled]="selectedPokemon() === null" (click)="executeAction()">Go !</button>
 
